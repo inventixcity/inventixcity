@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Tests for render.py, run against a mock run directory written by mock.py.
+
+  python3 -m unittest discover -s render -p 'test_*.py' -v
+"""
+import copy
+import json
+import os
+import struct
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mock  # noqa: E402
+import render  # noqa: E402
+
+SVG = "{http://www.w3.org/2000/svg}"
+MAX_SVG_BYTES = 150 * 1024
+
+
+def load_run(path):
+    with open(os.path.join(path, "run.json"), encoding="utf-8") as f:
+        run = json.load(f)
+    frames = []
+    for cp in run["checkpoints"]:
+        with open(os.path.join(path, cp["frame"]), "rb") as f:
+            frames.append(f.read())
+    with open(os.path.join(path, run["int8_frame"]), "rb") as f:
+        int8_raw = f.read()
+    return run, frames, int8_raw
+
+
+class MockRunTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        mock.main(cls.tmp.name)
+        cls.mock_run, cls.frames, cls.int8_raw = load_run(cls.tmp.name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def build(self, theme="dark", **metrics):
+        run = copy.deepcopy(self.mock_run)
+        run["metrics"].update(metrics)
+        return render.build(run, self.frames, self.int8_raw, theme)
+
+    def headline(self, svg):
+        """Text of the large heading in the INT8 group (class "q")."""
+        root = ET.fromstring(svg)
+        for g in root.iter(SVG + "g"):
+            if g.get("class") == "q":
+                return g.find(SVG + "text").text
+        self.fail("no INT8 group in the SVG")
+
+
+class Rgb332Test(unittest.TestCase):
+    def test_cube_corners(self):
+        # Each channel is widened by repeating its bits, so a full channel is 0xFF, not 0xE0/0xC0.
+        cases = {
+            0x00: (0x00, 0x00, 0x00),
+            0xFF: (0xFF, 0xFF, 0xFF),
+            0xE0: (0xFF, 0x00, 0x00),
+            0x1C: (0x00, 0xFF, 0x00),
+            0x03: (0x00, 0x00, 0xFF),
+        }
+        for c, want in cases.items():
+            with self.subTest(c=hex(c)):
+                self.assertEqual(render.rgb332(c), want)
+
+    def test_bit_replication(self):
+        # The lowest step of each channel: 3-bit 001 widens to 0x24, 2-bit 01 to 0x55.
+        self.assertEqual(render.rgb332(0x20), (0x24, 0x00, 0x00))
+        self.assertEqual(render.rgb332(0x04), (0x00, 0x24, 0x00))
+        self.assertEqual(render.rgb332(0x01), (0x00, 0x00, 0x55))
+
+    def test_every_value_in_range(self):
+        for c in range(256):
+            for channel in render.rgb332(c):
+                self.assertTrue(0 <= channel <= 255)
+
+
+class FramePngTest(MockRunTest):
+    def chunks(self, png):
+        pos = 8
+        while pos < len(png):
+            (length,) = struct.unpack(">I", png[pos:pos + 4])
+            kind = png[pos + 4:pos + 8]
+            data = png[pos + 8:pos + 8 + length]
+            (crc,) = struct.unpack(">I", png[pos + 8 + length:pos + 12 + length])
+            self.assertEqual(crc, zlib.crc32(kind + data) & 0xFFFFFFFF, kind)
+            yield kind, data
+            pos += 12 + length
+
+    def test_valid_png(self):
+        png = render.frame_png(self.frames[0])
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        chunks = list(self.chunks(png))
+        kinds = [k for k, _ in chunks]
+        self.assertEqual(kinds[0], b"IHDR")
+        self.assertEqual(kinds[-1], b"IEND")
+        self.assertIn(b"PLTE", kinds)
+        width, height, depth, colour_type = struct.unpack(">IIBB", chunks[0][1][:10])
+        self.assertEqual((width, height), (384, 384))
+        self.assertEqual(depth, 8)
+        self.assertEqual(colour_type, 3)  # palette
+
+    def test_pixels_round_trip(self):
+        raw = self.frames[-1]
+        chunks = dict(self.chunks(render.frame_png(raw)))
+        plte = chunks[b"PLTE"]
+        palette = [tuple(plte[i:i + 3]) for i in range(0, len(plte), 3)]
+        self.assertLessEqual(len(palette), 256)
+        data = zlib.decompress(chunks[b"IDAT"])
+        stride = 1 + render.FIELD
+        self.assertEqual(len(data), stride * render.FIELD)
+        for y, x in ((0, 0), (31, 17), (63, 63), (10, 50)):
+            row = data[(y * render.SCALE) * stride:(y * render.SCALE + 1) * stride]
+            self.assertEqual(row[0], 0)  # filter type none
+            px = palette[row[1 + x * render.SCALE]]
+            self.assertEqual(px, render.rgb332(raw[y * 64 + x]))
+
+    def test_rejects_wrong_size(self):
+        for size in (0, 4095, 4097, 8192):
+            with self.subTest(size=size), self.assertRaises(ValueError):
+                render.frame_png(bytes(size))
+
+
+class BuildTest(MockRunTest):
+    def test_well_formed_with_title(self):
+        for theme in render.THEMES:
+            with self.subTest(theme=theme):
+                root = ET.fromstring(self.build(theme))
+                self.assertEqual(root.tag, SVG + "svg")
+                title = root.find(SVG + "title")
+                self.assertIsNotNone(title)
+                self.assertTrue(title.text.strip())
+                self.assertIsNotNone(root.find(SVG + "desc"))
+
+    def test_one_image_per_checkpoint_plus_int8(self):
+        root = ET.fromstring(self.build())
+        images = list(root.iter(SVG + "image"))
+        self.assertEqual(len(images), len(self.mock_run["checkpoints"]) + 1)
+        self.assertEqual([i.get("class") for i in images],
+                         [f"f{i}" for i in range(len(self.mock_run["checkpoints"]))] + ["q"])
+        for image in images:
+            self.assertTrue(image.get("{http://www.w3.org/1999/xlink}href").startswith("data:image/png;base64,"))
+
+    def test_size_budget(self):
+        for theme in render.THEMES:
+            with self.subTest(theme=theme):
+                self.assertLess(len(self.build(theme).encode("utf-8")), MAX_SVG_BYTES)
+
+    def test_headline_pluralisation(self):
+        cases = {0: "INT8 · no cell flipped", 1: "INT8 · 1 cell flipped", 2: "INT8 · 2 cells flipped",
+                 37: "INT8 · 37 cells flipped"}
+        for flips, want in cases.items():
+            with self.subTest(grid_flips=flips):
+                self.assertEqual(self.headline(self.build(grid_flips=flips)), want)
+
+    def test_title_pluralisation(self):
+        # The title is what screen readers announce, so it has to agree with the headline.
+        cases = {0: ": no cell changes class after", 1: ": 1 of 4,096 cells changes class after",
+                 2: ": 2 of 4,096 cells change class after", 1234: ": 1,234 of 4,096 cells change class after"}
+        for flips, want in cases.items():
+            with self.subTest(grid_flips=flips):
+                title = ET.fromstring(self.build(grid_flips=flips)).find(SVG + "title").text
+                self.assertIn(want, title)
+
+    def test_reduced_motion(self):
+        root = ET.fromstring(self.build())
+        css = root.find(SVG + "style").text.replace(" ", "")
+        self.assertIn("@media(prefers-reduced-motion:reduce)", css)
+        rule = css.split("@media(prefers-reduced-motion:reduce)", 1)[1]
+        self.assertTrue(rule.startswith("{*{animation:none!important}}"), rule[:60])
+
+    def test_still_frame_shows_int8(self):
+        # With animation off only the INT8 frame and its labels may be visible.
+        css = ET.fromstring(self.build()).find(SVG + "style").text
+        self.assertIn(".q{opacity:1;", css)
+        for i in range(len(self.mock_run["checkpoints"])):
+            self.assertIn(f".f{i}{{opacity:0;", css)
+
+    def test_escapes_text(self):
+        run = copy.deepcopy(self.mock_run)
+        run["date_label"] = "1 <Dec> & 2026"
+        run["commits"] = {"ML-Framework": "a&b", "inventixVM": "<c>"}
+        ET.fromstring(render.build(run, self.frames, self.int8_raw, "light"))
+
+
+if __name__ == "__main__":
+    unittest.main()
