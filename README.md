@@ -1,42 +1,17 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/hero-light.svg">
-  <img alt="A 64 by 64 pixel decision map drawn by inventixVM for a small classifier trained by ML-Framework. Amber pixels mark where the INT8 version of the model disagrees with the FP32 one." src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/hero-dark.svg" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/hero-dark.svg"><img alt="A 64 by 64 pixel decision map drawn by inventixVM for a classifier trained by ML-Framework this morning. Amber cells mark where the INT8 model disagrees with FP32." src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/hero-light.svg" width="100%"></picture>
 
-Every morning a GitHub Action builds two things I wrote in C and makes them work together.
-[ML-Framework](https://github.com/inventixcity/ML-Framework) trains a small network on a fresh
-two-moons dataset seeded with the date, then quantizes it to INT8.
-[inventixVM](https://github.com/inventixcity/inventixVM) runs a guest program,
-[`field.asm`](https://github.com/inventixcity/inventixVM/blob/main/examples/field.asm), that rasterizes
-each checkpoint into its 64×64 framebuffer one row at a time. The amber pixels are where eight bits
-changed the answer. Nothing in the picture is drawn by hand.
-<sub>[today's run](https://github.com/inventixcity/inventixcity/actions/workflows/render.yml) · [the renderer](render/)</sub>
+<sub>Rendered every morning from <code>main</code> of inventixVM and ML-Framework, nothing drawn by hand · <a href="https://github.com/inventixcity/inventixcity/actions/workflows/render.yml">today's run</a> · <a href="render/">renderer</a></sub>
 
-### Why that question
+<a href="https://github.com/inventixcity/inventixVM"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/vm-dark.svg"><img alt="inventixVM: 16-bit virtual machine in C" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/vm-light.svg" width="49%"></picture></a>
+<a href="https://github.com/inventixcity/ML-Framework"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/ml-dark.svg"><img alt="ML-Framework: machine learning runtime in C11" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/ml-light.svg" width="49%"></picture></a>
+<a href="https://github.com/inventixcity/inventixdb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/db-dark.svg"><img alt="inventixdb: SQL and document database in C" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/db-light.svg" width="49%"></picture></a>
+<a href="https://github.com/inventixcity/exam-system"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/exam-dark.svg"><img alt="exam-system: Invigil online exam platform" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/exam-light.svg" width="49%"></picture></a>
+<a href="https://github.com/inventixcity/404-debug"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/debug-dark.svg"><img alt="404-debug: error explainer CLI" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/debug-light.svg" width="49%"></picture></a>
+<a href="https://github.com/inventixcity/toralizer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/tor-dark.svg"><img alt="toralizer: route any program through Tor" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/tor-light.svg" width="49%"></picture></a>
 
-I build DermAI, an offline skin-lesion triage model for clinics in Pakistan that runs on budget
-Android phones. Quantization is what makes it fit on the phone, and it is also where a melanoma flag can
-quietly flip. My first full-INT8 build collapsed. The one I deploy has zero flag flips, because I
-went and counted. This page asks the same question of a toy model every day.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/week-dark.svg"><img alt="This week's roadmap progress, live from GitHub" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/week-light.svg" width="100%"></picture>
 
-### What I build
-
-- [**inventixVM**](https://github.com/inventixcity/inventixVM): 16-bit virtual machine in C. Two-pass assembler, MMU with paging, an x64 JIT, a debugger and a headless framebuffer. It drew the picture above.
-- [**ML-Framework**](https://github.com/inventixcity/ML-Framework): machine learning in C11 with no dependencies. Arena memory, reverse-mode autograd, AVX2/NEON GEMM and INT8 quantization. It trained the model above.
-- [**inventixdb**](https://github.com/inventixcity/inventixdb): SQL and document database in C with a B+ tree pager, MVCC and its own query language.
-- [**exam-system**](https://github.com/inventixcity/exam-system): Invigil, an online exam platform in Rust and Next.js. The server owns the clock and answers survive a dropped connection. [Live](https://invigil-ivory.vercel.app)
-- [**404-debug**](https://github.com/inventixcity/404-debug): runs your program, catches the traceback and explains it in plain language.
-- [**toralizer**](https://github.com/inventixcity/toralizer): sends any Linux program's TCP traffic through Tor with an `LD_PRELOAD` hook on `connect()`.
-
-### Private work
-
-- **DermAI**: dermatology triage for low-resource clinics. A metadata-fused EfficientNet classifier plus an urgency model reimplemented in pure Dart, under two seconds on a budget phone.
-- **hidayah**: a prayer companion that works with no signal. Prayer times, alarms that actually ring, the Qur'an with recitation and Urdu, qibla.
-- **pos**: point of sale for several industries. Spring Boot, PostgreSQL and Redis behind Flutter till and back-office apps.
-- **blushene**: storefront and admin for a Pakistani perfume brand. Next.js and Prisma, cash-on-delivery and wallet checkout, courier webhooks.
-- **ride**: ride hailing and parcel delivery. A NestJS backend, two Flutter apps and a Next.js admin panel.
-- **inventix-web**: the Inventix Technologies site, on Cloudflare Workers with Supabase.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/private-dark.svg"><img alt="Private work: DermAI, hidayah, pos, blushene, ride, inventix-web" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/private-light.svg" width="100%"></picture>
 
 <details>
 <summary>Coursework and earlier projects</summary>
@@ -51,5 +26,3 @@ went and counted. This page asks the same question of a toy model every day.
 - Java, C++ and Flutter apps from my first year: [bank](https://github.com/inventixcity/inventix-bank), [bus booking](https://github.com/inventixcity/bus-management-system), [fitness tracker](https://github.com/inventixcity/advanced-fitness-tracker), [word game](https://github.com/inventixcity/minescramble), [recipes](https://github.com/inventixcity/inventix-master-chef), [shopping list](https://github.com/inventixcity/inventix-shopping-cart)
 
 </details>
-
-<sub>Umer Fraz Ahmed · CS at COMSATS University Lahore</sub>
