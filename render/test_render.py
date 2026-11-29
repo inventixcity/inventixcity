@@ -192,5 +192,61 @@ class BuildTest(MockRunTest):
         ET.fromstring(render.build(run, self.frames, self.int8_raw, "light"))
 
 
+class PanelTest(MockRunTest):
+    """Every panel must parse and stay small, with live data and with none at all."""
+
+    DATA = {
+        "repos": {"inventixVM": {"ci": "success"}, "inventixdb": {"ci": "none"}, "ML-Framework": {"ci": "failure"}},
+        "week": {"label": "Week 2", "start": "2026-12-07", "end": "2026-12-13", "repos": [
+            {"name": "inventixVM", "public": True, "milestone": {"closed": 1, "total": 4, "issues": [
+                {"number": 5, "title": "Compile the interpreter to WebAssembly & <friends>", "state": "closed"},
+                {"number": 6, "title": "x" * 80, "state": "open"}]}},
+            {"name": "hidayah", "public": False, "milestone": None}]},
+        "db_split": "closed",
+        "exam_health": {"status": 200, "ms": 312},
+    }
+
+    def panels(self, data, theme):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projects.json"), encoding="utf-8") as f:
+            projects = json.load(f)["private"]
+        source = "JMP start\ncell:\n    MOV [cursor], AX ; save\n    PUSH AX\n    LDBA\n"
+        return {
+            "vm": render.tiles.tile_vm(self.mock_run, data, source, theme),
+            "ml": render.tiles.tile_ml(self.mock_run, data, theme),
+            "db": render.tiles.tile_db(data, theme),
+            "exam": render.tiles.tile_exam(data, theme),
+            "debug": render.tiles.tile_404(data, theme),
+            "tor": render.tiles.tile_tor(data, theme),
+            "week": render.tiles.strip_week(data, theme),
+            "private": render.tiles.panel_private(projects, theme),
+        }
+
+    def test_panels_parse_with_and_without_data(self):
+        for data in (self.DATA, {}):
+            for theme in render.THEMES:
+                for name, svg in self.panels(data, theme).items():
+                    with self.subTest(name=name, theme=theme, live=bool(data)):
+                        root = ET.fromstring(svg)
+                        self.assertTrue(root.find(SVG + "title").text.strip())
+                        self.assertLess(len(svg.encode("utf-8")), 20 * 1024)
+
+    def test_status_reflects_ci(self):
+        svgs = self.panels(self.DATA, "dark")
+        self.assertIn("ci passing", svgs["vm"])
+        self.assertIn("ci failing", svgs["ml"])
+        self.assertIn("no ci yet", svgs["db"])
+        self.assertIn("api 312 ms", svgs["exam"])
+
+    def test_db_tile_follows_the_split_issue(self):
+        self.assertIn("Row 8 is dropped", render.tiles.tile_db({"db_split": "open"}, "dark"))
+        self.assertIn("instead of dropping row 8", render.tiles.tile_db({"db_split": "closed"}, "dark"))
+
+    def test_week_strip_progress(self):
+        svg = self.panels(self.DATA, "dark")["week"]
+        self.assertIn("1 of 4 issues closed", svg)
+        self.assertIn("private repository", svg)
+        self.assertIn("&amp; &lt;friends&gt;", svg)
+
+
 if __name__ == "__main__":
     unittest.main()
