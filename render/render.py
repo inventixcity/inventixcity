@@ -186,8 +186,9 @@ def build(run, frames, int8_raw, theme):
     fx, fy = 16, 16
     out = []
     date_label = run["date_label"]
+    changed = {0: "no cell changes", 1: "1 of 4,096 cells changes"}.get(flips, f"{flips:,} of 4,096 cells change")
     title = (f"inventixVM drawing an ML-Framework classifier, {date_label}: "
-             f"{flips} of 4096 cells change class after INT8 quantization")
+             f"{changed} class after INT8 quantization")
     desc = (f"Seed {run['seed']}. A {m['params']}-parameter MLP trained for {m['epochs']} epochs "
             f"(FP32 test accuracy {m['fp32_test_acc'] * 100:.1f}%, INT8 {m['int8_test_acc'] * 100:.1f}%), "
             f"rasterized into a 64x64 RGB332 framebuffer by a guest program running "
