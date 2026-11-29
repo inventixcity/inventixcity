@@ -22,17 +22,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: inventixcity/ML-Framework
           path: engines/ML-Framework
           persist-credentials: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: inventixcity/inventixVM
           path: engines/inventixVM
@@ -45,7 +45,7 @@ jobs:
         run: python3 render/render.py run --out dist
 
       - name: Keep the run artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: run-${{ github.run_id }}
           path: |
