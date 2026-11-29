@@ -1,0 +1,67 @@
+name: render
+
+# Builds ML-Framework and inventixVM from source, runs today's pipeline and publishes the hero
+# images to the `output` branch. The README on main never changes; it points at those files.
+on:
+  schedule:
+    - cron: "30 1 * * *" # 06:30 in Lahore
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["render/**", ".github/workflows/render.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: inventixcity/ML-Framework
+          path: engines/ML-Framework
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: inventixcity/inventixVM
+          path: engines/inventixVM
+          persist-credentials: false
+
+      - name: Build engines and run the pipeline
+        run: bash render/pipeline.sh engines/ML-Framework engines/inventixVM run
+
+      - name: Render SVGs
+        run: python3 render/render.py run --out dist
+
+      - name: Keep the run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-${{ github.run_id }}
+          path: |
+            run/
+            dist/
+          retention-days: 30
+
+      - name: Publish to the output branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp run/run.json dist/
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Render $(TZ=Asia/Karachi date +%F) (run ${GITHUB_RUN_ID})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
