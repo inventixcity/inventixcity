@@ -22,14 +22,12 @@ went and counted. This page asks the same question of a toy model every day.
 
 ### What I build
 
-| | |
-| --- | --- |
-| [**inventixVM**](https://github.com/inventixcity/inventixVM) | 16-bit virtual machine in C: two-pass assembler, MMU with paging, an x64 JIT, a debugger and a headless framebuffer. It drew the picture above. |
-| [**ML-Framework**](https://github.com/inventixcity/ML-Framework) | Machine learning in C11 with no dependencies: arena memory, reverse-mode autograd, AVX2/NEON GEMM and INT8 quantization. It trained the model above. |
-| [**inventixdb**](https://github.com/inventixcity/inventixdb) | SQL and document database in C with a B+ tree pager, MVCC and its own query language. |
-| [**exam-system**](https://github.com/inventixcity/exam-system) | Invigil, an online exam platform in Rust and Next.js. The server owns the clock and answers survive a dropped connection. [Live](https://invigil-ivory.vercel.app) |
-| [**404-debug**](https://github.com/inventixcity/404-debug) | Runs your program, catches the traceback and explains it in plain language. |
-| [**toralizer**](https://github.com/inventixcity/toralizer) | Sends any Linux program's TCP traffic through Tor with an `LD_PRELOAD` hook on `connect()`. |
+- [**inventixVM**](https://github.com/inventixcity/inventixVM): 16-bit virtual machine in C. Two-pass assembler, MMU with paging, an x64 JIT, a debugger and a headless framebuffer. It drew the picture above.
+- [**ML-Framework**](https://github.com/inventixcity/ML-Framework): machine learning in C11 with no dependencies. Arena memory, reverse-mode autograd, AVX2/NEON GEMM and INT8 quantization. It trained the model above.
+- [**inventixdb**](https://github.com/inventixcity/inventixdb): SQL and document database in C with a B+ tree pager, MVCC and its own query language.
+- [**exam-system**](https://github.com/inventixcity/exam-system): Invigil, an online exam platform in Rust and Next.js. The server owns the clock and answers survive a dropped connection. [Live](https://invigil-ivory.vercel.app)
+- [**404-debug**](https://github.com/inventixcity/404-debug): runs your program, catches the traceback and explains it in plain language.
+- [**toralizer**](https://github.com/inventixcity/toralizer): sends any Linux program's TCP traffic through Tor with an `LD_PRELOAD` hook on `connect()`.
 
 ### Private work
 

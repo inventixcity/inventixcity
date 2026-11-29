@@ -193,7 +193,7 @@ def build(run, frames, int8_raw, theme):
             f"rasterized into a 64x64 RGB332 framebuffer by a guest program running "
             f"{run['vm']['instructions']:,} instructions.")
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-               f'width="880" height="424" viewBox="0 0 880 424" role="img" aria-labelledby="t d">')
+               f'width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="t d">')
     out.append(f'<title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc>')
     out.append(f"<style>{''.join(css)}</style>")
     out.append(f'<defs><clipPath id="scr"><rect x="{fx}" y="{fy}" width="{FIELD}" height="{FIELD}"/></clipPath></defs>')
