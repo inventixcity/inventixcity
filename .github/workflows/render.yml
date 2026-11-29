@@ -26,6 +26,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Test the renderer
+        run: python3 -m unittest discover -s render -p 'test_*.py' -v
+
       - uses: actions/checkout@v7
         with:
           repository: inventixcity/ML-Framework
