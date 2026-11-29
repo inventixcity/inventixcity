@@ -1,0 +1,58 @@
+{
+  "private": [
+    {
+      "name": "DermAI",
+      "line": "Offline skin-lesion triage on a budget phone: 7 classes plus urgency. The int16 build flips zero melanoma flags.",
+      "stack": [
+        "PyTorch",
+        "TFLite",
+        "Dart"
+      ]
+    },
+    {
+      "name": "hidayah",
+      "line": "A prayer companion that works with no signal: alarms that ring, the Qur'an with recitation and Urdu, qibla.",
+      "stack": [
+        "Flutter",
+        "Android",
+        "offline"
+      ]
+    },
+    {
+      "name": "pos",
+      "line": "Point of sale for several industries: inventory, purchasing, khata accounts and analytics on Flutter tills.",
+      "stack": [
+        "Spring Boot",
+        "Postgres",
+        "Flutter"
+      ]
+    },
+    {
+      "name": "blushene",
+      "line": "Storefront and admin for a perfume brand: wallet and COD checkout, courier webhooks, race-free stock.",
+      "stack": [
+        "Next.js",
+        "Prisma",
+        "Postgres"
+      ]
+    },
+    {
+      "name": "ride",
+      "line": "Ride hailing and parcel delivery: a NestJS backend, rider and driver apps, and an admin panel.",
+      "stack": [
+        "NestJS",
+        "Flutter",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "inventix-web",
+      "line": "The Inventix Technologies site, rendered at the edge, with application and email workflows.",
+      "stack": [
+        "Next.js",
+        "Cloudflare",
+        "Supabase"
+      ]
+    }
+  ]
+}
