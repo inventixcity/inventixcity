@@ -1,7 +1,7 @@
 name: render
 
-# Builds ML-Framework and inventixVM from source, runs today's pipeline and publishes the hero
-# images to the `output` branch. The README on main never changes; it points at those files.
+# Builds ML-Framework and inventixVM from source, runs today's pipeline, gathers live numbers from
+# GitHub and publishes every panel to the `output` branch. The README on main only points at them.
 on:
   schedule:
     - cron: "30 1 * * *" # 06:30 in Lahore
@@ -9,25 +9,37 @@ on:
   push:
     branches: [main]
     paths: ["render/**", ".github/workflows/render.yml"]
+  pull_request:
+    paths: ["render/**", ".github/workflows/render.yml"]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: render
+  group: render-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  render:
+  test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
       - name: Test the renderer
         run: python3 -m unittest discover -s render -p 'test_*.py' -v
+
+  render:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/checkout@v7
         with:
@@ -44,8 +56,15 @@ jobs:
       - name: Build engines and run the pipeline
         run: bash render/pipeline.sh engines/ML-Framework engines/inventixVM run
 
-      - name: Render SVGs
-        run: python3 render/render.py run --out dist
+      - name: Gather live numbers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 render/collect.py run/data.json
+
+      - name: Render panels
+        run: >
+          python3 render/render.py run --out dist --data run/data.json
+          --vm-source engines/inventixVM/examples/field.asm
 
       - name: Keep the run artifacts
         uses: actions/upload-artifact@v7
@@ -60,7 +79,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp run/run.json dist/
+          cp run/run.json run/data.json dist/
           cd dist
           git init -q -b output
           git config user.name "github-actions[bot]"
