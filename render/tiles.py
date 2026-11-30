@@ -263,3 +263,78 @@ def panel_private(projects, theme):
         c, _ = chips(t, x, y + 112, p["stack"][:3], 10.5)
         body.append(c)
     return document(w, h, "Private work", "; ".join(f"{p['name']}: {p['line']}" for p in projects), "", "".join(body))
+
+
+# --- stats --------------------------------------------------------------------------------------
+
+def panel_stats(data, theme):
+    t = THEMES[theme]
+    w, h = 880, 262
+    st = data.get("stats")
+    if not st:
+        return document(w, 60, "GitHub stats", "Stats unavailable today.", "", panel(t, 0, 0, w, 60, "github"))
+    end = datetime.date.fromisoformat(st["weeks_end"])
+    body = [panel(t, 0, 0, w, h, "github · last 12 months", f"as of {end:%d %b %Y}", "ok")]
+    cells = [(f"{st['contributions']:,}", "contributions"), (f"{st['prs_merged']}", "pull requests merged"),
+             (f"{st['longest_streak']} d", "longest streak"), (f"{st['stars']}", "stars on public repos")]
+    for i, (value, label) in enumerate(cells):
+        x = 20 + i * 214
+        body.append(text(t, x, 92, value, 30, weight=600))
+        body.append(text(t, x, 114, label, 11.5, "muted", "m"))
+    # Weekly rhythm: one bar per week for the last 26 weeks, this week in the accent colour.
+    weekly = st["weekly"]
+    top = max(weekly) or 1
+    bx, by, bw, bh = 20, 222, 480, 72
+    css = ["@keyframes rise{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}"
+           ".bar{transform-box:fill-box;transform-origin:bottom;animation:rise 1.2s ease-out both}"]
+    step = bw / len(weekly)
+    for i, v in enumerate(weekly):
+        hh = max(2, v / top * bh) if v else 2
+        fill = t["accent"] if i == len(weekly) - 1 else (t["fg"] if v else t["faint"])
+        body.append(f'<rect class="bar" style="animation-delay:{i * 0.03:.2f}s" x="{bx + i * step:.1f}" y="{by - hh:.1f}" '
+                    f'width="{step - 4:.1f}" height="{hh:.1f}" rx="1.5" fill="{fill}" opacity="{1 if v else .6}"/>')
+    body.append(text(t, bx, by + 20, "26 weeks of contributions · this week in amber", 11, "muted", "m"))
+    # Languages by source bytes across public repos.
+    lx, ly, lw = 540, 150, 320
+    body.append(text(t, lx, ly - 12, "languages by source bytes, notebooks excluded", 11, "muted", "m"))
+    x = lx
+    for lang in st["languages"]:
+        seg = lw * lang["share"]
+        body.append(f'<rect x="{x:.1f}" y="{ly}" width="{max(seg - 2, 1):.1f}" height="10" rx="2" fill="{esc(lang["color"] or t["muted"])}"/>')
+        x += seg
+    for i, lang in enumerate(st["languages"][:6]):
+        cx, cy = lx + (i % 2) * 160, ly + 36 + (i // 2) * 22
+        body.append(f'<rect x="{cx}" y="{cy - 9}" width="9" height="9" rx="2" fill="{esc(lang["color"] or t["muted"])}"/>')
+        body.append(text(t, cx + 16, cy, f"{lang['name']} {lang['share'] * 100:.0f}%", 12, "fg", "m"))
+    return document(w, h, "GitHub stats", f"{st['contributions']} contributions, {st['prs_merged']} merged pull requests, "
+                    f"{st['stars']} stars.", "".join(css), "".join(body))
+
+
+# --- try it -------------------------------------------------------------------------------------
+
+def panel_seeds(data, theme):
+    t = THEMES[theme]
+    w, h = 880, 176
+    sd = data.get("seeds") or {"total": 0, "recent": []}
+    status = f"{sd['total']} visitor run{'s' if sd['total'] != 1 else ''}"
+    body = [panel(t, 0, 0, w, h, "try it · train it with your seed", status, "ok" if sd["total"] else "faint"),
+            text(t, 20, 84, "Pick any number.", 24, weight=600),
+            text(t, 20, 110, "Open an issue with it. ML-Framework trains on your seed, inventixVM", 13, "muted"),
+            text(t, 20, 129, "draws it, and the picture comes back as a comment in about a minute.", 13, "muted")]
+    css = ("@keyframes nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px)}}"
+           ".go{animation:nudge 2.4s ease-in-out infinite}")
+    body.append(f'<rect x="20" y="144" width="208" height="22" rx="11" fill="{t["accent"]}"/>')
+    body.append(f'<g class="go">{text(t, 124, 159, "open a seed issue  →", 12, "#0d1117", "m", weight=600, anchor="middle")}</g>')
+    x0 = 500
+    if sd["recent"]:
+        body.append(text(t, x0, 74, "latest runs", 11, "muted", "m"))
+        for i, r in enumerate(sd["recent"]):
+            y = 98 + i * 20
+            body.append(text(t, x0, y, f"@{r['user']}", 12.5, "fg", "m"))
+            body.append(text(t, x0 + 150, y, f"seed {r['seed']}", 12.5, "muted", "m"))
+            body.append(text(t, x0 + 260, y, f"{r['flips']} flipped", 12.5, "accent_text", "m"))
+    else:
+        body.append(text(t, x0, 98, "No visitor runs yet.", 13, "muted"))
+        body.append(text(t, x0, 118, "Yours would be the first.", 13, "muted"))
+    return document(w, h, "Train it with your seed", "Open an issue with a seed and get your own run back.",
+                    css, "".join(body))

@@ -11,7 +11,8 @@ ml=$(cd "$1" && pwd)
 vm=$(cd "$2" && pwd)
 run=$3
 day=${4:-$(TZ=Asia/Karachi date +%F)}
-seed=${day//-/}
+# SEED overrides the date-derived seed (visitor runs from issues).
+seed=${SEED:-${day//-/}}
 exe=""
 [[ "${OS:-}" == "Windows_NT" ]] && exe=.exe
 python=${PYTHON:-python3}

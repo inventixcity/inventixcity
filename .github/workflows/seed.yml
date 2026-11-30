@@ -1,0 +1,95 @@
+name: seed
+
+# A visitor opens an issue with a seed. ML-Framework trains on it, inventixVM draws it, and the
+# picture comes back as a comment. Issue text only reaches render/seed.py through env vars and is
+# reduced to a single integer there.
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: seed
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.event.issue.title == 'seed' || startsWith(github.event.issue.title, 'seed:')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Read the seed
+        id: seed
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          REPO: ${{ github.repository }}
+        run: python3 render/seed.py parse >> "$GITHUB_OUTPUT"
+
+      - name: Explain and close
+        if: steps.seed.outputs.ok != 'true'
+        env:
+          REASON: ${{ steps.seed.outputs.reason }}
+        run: |
+          python3 render/seed.py reason "$REASON" > reply.md
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body-file reply.md
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --reason "not planned"
+
+      - uses: actions/checkout@v7
+        if: steps.seed.outputs.ok == 'true'
+        with:
+          repository: inventixcity/ML-Framework
+          path: engines/ML-Framework
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        if: steps.seed.outputs.ok == 'true'
+        with:
+          repository: inventixcity/inventixVM
+          path: engines/inventixVM
+          persist-credentials: false
+
+      - name: Train and draw
+        if: steps.seed.outputs.ok == 'true'
+        env:
+          SEED: ${{ steps.seed.outputs.seed }}
+        run: |
+          bash render/pipeline.sh engines/ML-Framework engines/inventixVM run
+          python3 render/render.py run --out dist --only hero
+
+      - name: Publish the picture to the seeds branch
+        if: steps.seed.outputs.ok == 'true'
+        run: |
+          git clone -q --depth 1 --branch seeds "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" seeds-branch \
+            || { mkdir seeds-branch && git -C seeds-branch init -q -b seeds; }
+          mkdir -p seeds-branch/seeds
+          cp dist/hero-dark.svg "seeds-branch/seeds/${ISSUE}-dark.svg"
+          cp dist/hero-light.svg "seeds-branch/seeds/${ISSUE}-light.svg"
+          (cd seeds-branch && python3 ../render/seed.py index ../run "$ISSUE")
+          cd seeds-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Seed run for #${ISSUE}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:seeds
+
+      - name: Reply and close
+        if: steps.seed.outputs.ok == 'true'
+        run: |
+          python3 render/seed.py reply run "$ISSUE" > reply.md
+          gh label create seed-run -R "$GITHUB_REPOSITORY" --color ffb600 --description "Visitor seed runs" 2>/dev/null || true
+          gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label seed-run
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body-file reply.md
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --reason completed
