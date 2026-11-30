@@ -1,0 +1,19 @@
+name: Train it with your seed
+description: Pick a number. ML-Framework trains on it, inventixVM draws it, and the picture comes back here.
+title: "seed"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A GitHub Action will generate a two-moons dataset from your seed, train a small network with
+        [ML-Framework](https://github.com/inventixcity/ML-Framework), quantize it to INT8 and render every
+        checkpoint on [inventixVM](https://github.com/inventixcity/inventixVM). The picture comes back as a
+        comment in about a minute, and this issue closes itself.
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      description: A whole number from 1 to 4294967295.
+      placeholder: "42"
+    validations:
+      required: true
