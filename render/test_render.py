@@ -204,6 +204,11 @@ class PanelTest(MockRunTest):
             {"name": "hidayah", "public": False, "milestone": None}]},
         "db_split": "closed",
         "exam_health": {"status": 200, "ms": 312},
+        "stats": {"contributions": 400, "weekly": [0] * 20 + [3, 9, 0, 1, 45, 69], "weeks_end": "2026-11-30",
+                  "longest_streak": 5, "current_streak": 2, "prs_merged": 14, "stars": 6, "public_repos": 24,
+                  "followers": 17, "languages": [{"name": "C", "share": 0.6, "color": "#555555"},
+                                                 {"name": "Rust<x>", "share": 0.4, "color": None}]},
+        "seeds": {"total": 2, "recent": [{"issue": 9, "user": "someone", "seed": 42, "flips": 12, "date": "2026-12-01"}]},
     }
 
     def panels(self, data, theme):
@@ -219,6 +224,8 @@ class PanelTest(MockRunTest):
             "tor": render.tiles.tile_tor(data, theme),
             "week": render.tiles.strip_week(data, theme),
             "private": render.tiles.panel_private(projects, theme),
+            "stats": render.tiles.panel_stats(data, theme),
+            "seeds": render.tiles.panel_seeds(data, theme),
         }
 
     def test_panels_parse_with_and_without_data(self):
@@ -246,6 +253,24 @@ class PanelTest(MockRunTest):
         self.assertIn("1 of 4 issues closed", svg)
         self.assertIn("private repository", svg)
         self.assertIn("&amp; &lt;friends&gt;", svg)
+
+
+class SeedTest(unittest.TestCase):
+    def test_parses_form_body_and_title(self):
+        import seed
+        self.assertEqual(seed.parse_seed("seed", "### Seed\n\n42\n"), 42)
+        self.assertEqual(seed.parse_seed("seed: 1,000", ""), 1000)
+        self.assertEqual(seed.parse_seed("SEED 7", None), 7)
+        self.assertEqual(seed.parse_seed("seed", "### Seed\n\n4294967295"), 2**32 - 1)
+
+    def test_rejects_everything_else(self):
+        import seed
+        for title, body in [("seed", "### Seed\n\n0"), ("seed", "### Seed\n\n4294967296"),
+                            ("seed: -1", ""), ("seed: 1e9", ""), ("seed: 42; rm -rf /", ""),
+                            ("seed", "### Seed\n\n$(whoami)"), ("seed", "### Seed\n\n12345678901"),
+                            ("hello", "42"), ("seed", "")]:
+            with self.subTest(title=title, body=body):
+                self.assertIsNone(seed.parse_seed(title, body))
 
 
 if __name__ == "__main__":
