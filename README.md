@@ -2,6 +2,8 @@
 
 <sub>Rendered every morning from <code>main</code> of inventixVM and ML-Framework, nothing drawn by hand · <a href="https://github.com/inventixcity/inventixcity/actions/workflows/render.yml">today's run</a> · <a href="render/">renderer</a></sub>
 
+<a href="https://github.com/inventixcity/inventixcity/issues/new?template=seed.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/seeds-dark.svg"><img alt="Train it with your seed: open an issue with any number and get your own run back as a comment" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/seeds-light.svg" width="100%"></picture></a>
+
 <a href="https://github.com/inventixcity/inventixVM"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/vm-dark.svg"><img alt="inventixVM: 16-bit virtual machine in C" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/vm-light.svg" width="49%"></picture></a>
 <a href="https://github.com/inventixcity/ML-Framework"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/ml-dark.svg"><img alt="ML-Framework: machine learning runtime in C11" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/ml-light.svg" width="49%"></picture></a>
 <a href="https://github.com/inventixcity/inventixdb"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/db-dark.svg"><img alt="inventixdb: SQL and document database in C" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/db-light.svg" width="49%"></picture></a>
@@ -10,6 +12,8 @@
 <a href="https://github.com/inventixcity/toralizer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/tor-dark.svg"><img alt="toralizer: route any program through Tor" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/tor-light.svg" width="49%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/week-dark.svg"><img alt="This week's roadmap progress, live from GitHub" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/week-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/stats-dark.svg"><img alt="GitHub over the last 12 months: contributions, merged pull requests, longest streak, stars, weekly rhythm and languages" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/stats-light.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/private-dark.svg"><img alt="Private work: DermAI, hidayah, pos, blushene, ride, inventix-web" src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/private-light.svg" width="100%"></picture>
 
