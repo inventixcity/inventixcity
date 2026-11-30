@@ -225,6 +225,7 @@ def main():
     ap.add_argument("--out", default=".")
     ap.add_argument("--data", help="data.json from collect.py")
     ap.add_argument("--vm-source", help="examples/field.asm, shown in the inventixVM tile")
+    ap.add_argument("--only", help="comma-separated panel names to write, e.g. hero")
     ap.add_argument("--freeze", type=float, help="debug: pause every animation at this many seconds")
     args = ap.parse_args()
 
@@ -252,10 +253,14 @@ def main():
             "exam": tiles.tile_exam(data, theme),
             "debug": tiles.tile_404(data, theme),
             "tor": tiles.tile_tor(data, theme),
+            "seeds": tiles.panel_seeds(data, theme),
+            "stats": tiles.panel_stats(data, theme),
             "week": tiles.strip_week(data, theme),
             "private": tiles.panel_private(projects["private"], theme),
         }
         for name, svg in outputs.items():
+            if args.only and name not in args.only.split(","):
+                continue
             if args.freeze is not None:
                 svg = svg.replace("</style>", f"*{{animation-play-state:paused!important;"
                                               f"animation-delay:-{args.freeze}s!important}}</style>")
