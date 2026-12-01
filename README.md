@@ -6,7 +6,7 @@
 
 <a href="https://github.com/inventixcity/inventixcity/issues/new?template=seed.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/try-dark.svg"><img alt="Train it with your seed: open an issue with any number and get your own run back as a comment." src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/try-light.svg" width="100%"></picture></a>
 
-<a href="https://github.com/inventixcity?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/monitor-dark.svg"><img alt="Monitor: public repositories with CI status, 12 weeks of commits and the latest change; GitHub totals, languages and this week's roadmap." src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/monitor-light.svg" width="100%"></picture></a>
+<a href="https://github.com/inventixcity?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/inventixcity/inventixcity/output/activity-dark.svg"><img alt="Activity: public repositories with CI status, 12 weeks of commits and the latest change; GitHub totals, languages and this week's roadmap." src="https://raw.githubusercontent.com/inventixcity/inventixcity/output/activity-light.svg" width="100%"></picture></a>
 
 <details>
 <summary><b>What each project is</b></summary>
