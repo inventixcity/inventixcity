@@ -299,6 +299,33 @@ class AsciiPanelTest(MockRunTest):
         self.assertEqual(rows[5][9], (" ", None))
 
 
+class BrandTest(MockRunTest):
+    """The hero and the image cards."""
+
+    def test_hero_and_cards(self):
+        import brand
+        for theme in render.THEMES:
+            panels = {
+                "hero": brand.hero(self.mock_run, self.frames, self.int8_raw, render.frame_png, theme),
+                "invigil": brand.card_invigil(theme),
+                "hidayah": brand.card_hidayah(theme),
+                "vm": brand.card_vm(theme, "\n".join(["cell:", "    MOV [cursor], AX", "    LDB AX, [BX+0]"]),
+                                    self.frames[-1], render.frame_png),
+            }
+            for name, svg in panels.items():
+                with self.subTest(theme=theme, name=name):
+                    root = ET.fromstring(svg)
+                    self.assertTrue(root.find(SVG + "title").text.strip())
+                    self.assertTrue(list(root.iter(SVG + "image")), "every panel shows a picture")
+                    self.assertLess(len(svg.encode("utf-8")), MAX_SVG_BYTES)
+
+    def test_frame_png_scales(self):
+        import struct as st
+        for scale in (2, 4, 6):
+            png = render.frame_png(self.frames[0], scale)
+            self.assertEqual(st.unpack(">II", png[16:24]), (64 * scale, 64 * scale))
+
+
 class SeedTest(unittest.TestCase):
     def test_parses_form_body_and_title(self):
         import seed

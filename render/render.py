@@ -19,6 +19,7 @@ import struct
 import zlib
 
 import ascii as panels
+import brand
 import tiles
 from ui import THEMES, document, esc, human, panel, size, text
 
@@ -43,7 +44,7 @@ def png_chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
 
 
-def frame_png(raw):
+def frame_png(raw, scale=SCALE):
     """4096 RGB332 bytes -> upscaled palette PNG (nearest neighbour, stays crisp everywhere)."""
     if len(raw) != W * H:
         raise ValueError(f"frame is {len(raw)} bytes, expected {W * H}")
@@ -54,9 +55,9 @@ def frame_png(raw):
     for y in range(H):
         line = bytearray()
         for c in raw[y * W:(y + 1) * W]:
-            line.extend([index[c]] * SCALE)
-        rows.extend([b"\x00" + bytes(line)] * SCALE)
-    ihdr = struct.pack(">IIBBBBB", FIELD, FIELD, 8, 3, 0, 0, 0)
+            line.extend([index[c]] * scale)
+        rows.extend([b"\x00" + bytes(line)] * scale)
+    ihdr = struct.pack(">IIBBBBB", W * scale, H * scale, 8, 3, 0, 0, 0)
     return (b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", ihdr) + png_chunk(b"PLTE", plte)
             + png_chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + png_chunk(b"IEND", b""))
 
@@ -247,7 +248,10 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     for theme in THEMES:
         outputs = {
-            "field": panels.field_panel(run, frames, int8_raw, theme),
+            "hero": brand.hero(run, frames, int8_raw, frame_png, theme),
+            "card-invigil": brand.card_invigil(theme),
+            "card-hidayah": brand.card_hidayah(theme),
+            "card-vm": brand.card_vm(theme, source, frames[-1], frame_png),
             "try": panels.try_panel(data, theme),
             "monitor": panels.monitor_panel(data, theme),
         }
