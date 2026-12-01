@@ -255,6 +255,50 @@ class PanelTest(MockRunTest):
         self.assertIn("&amp; &lt;friends&gt;", svg)
 
 
+class AsciiPanelTest(MockRunTest):
+    """The three README panels: well-formed, small, pinned to the grid, and fine with no live data."""
+
+    def panels(self, data):
+        import ascii
+        for theme in render.THEMES:
+            yield theme, "field", ascii.field_panel(self.mock_run, self.frames, self.int8_raw, theme)
+            yield theme, "monitor", ascii.monitor_panel(data, theme)
+            yield theme, "try", ascii.try_panel(data, theme)
+
+    def test_well_formed_and_small(self):
+        for data in (PanelTest.DATA, {}):
+            for theme, name, svg in self.panels(data):
+                with self.subTest(theme=theme, name=name, live=bool(data)):
+                    root = ET.fromstring(svg)
+                    self.assertTrue(root.find(SVG + "title").text.strip())
+                    self.assertLess(len(svg.encode("utf-8")), MAX_SVG_BYTES)
+
+    def test_every_string_is_pinned_to_the_grid(self):
+        for theme, name, svg in self.panels(PanelTest.DATA):
+            for text in ET.fromstring(svg).iter(SVG + "text"):
+                with self.subTest(name=name):
+                    self.assertIsNotNone(text.get("textLength"))
+
+    def test_still_frame_shows_int8(self):
+        import ascii
+        svg = ascii.field_panel(self.mock_run, self.frames, self.int8_raw, "dark")
+        css = ET.fromstring(svg).find(SVG + "style").text
+        self.assertIn(".q{opacity:1;", css)
+        self.assertIn("@media (prefers-reduced-motion:reduce){*{animation:none!important}}", css)
+
+    def test_field_maps_vm_colours_to_glyphs(self):
+        import ascii
+        frame = bytearray(4096)
+        frame[0] = 0xF4          # a flip on the top row wins over the pixel below it
+        frame[64] = 0xB6
+        frame[2 * 64 + 5] = 0x77
+        rows = ascii.field_rows(bytes(frame))
+        self.assertEqual(len(rows), 32)
+        self.assertEqual(rows[0][0], ("@", "amber"))
+        self.assertEqual(rows[1][5], ("o", "blue"))
+        self.assertEqual(rows[5][9], (" ", None))
+
+
 class SeedTest(unittest.TestCase):
     def test_parses_form_body_and_title(self):
         import seed
