@@ -18,6 +18,7 @@ import os
 import struct
 import zlib
 
+import ascii as panels
 import tiles
 from ui import THEMES, document, esc, human, panel, size, text
 
@@ -246,17 +247,9 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     for theme in THEMES:
         outputs = {
-            "hero": build(run, frames, int8_raw, theme),
-            "vm": tiles.tile_vm(run, data, source, theme),
-            "ml": tiles.tile_ml(run, data, theme),
-            "db": tiles.tile_db(data, theme),
-            "exam": tiles.tile_exam(data, theme),
-            "debug": tiles.tile_404(data, theme),
-            "tor": tiles.tile_tor(data, theme),
-            "seeds": tiles.panel_seeds(data, theme),
-            "stats": tiles.panel_stats(data, theme),
-            "week": tiles.strip_week(data, theme),
-            "private": tiles.panel_private(projects["private"], theme),
+            "field": panels.field_panel(run, frames, int8_raw, theme),
+            "try": panels.try_panel(data, theme),
+            "monitor": panels.monitor_panel(data, theme),
         }
         for name, svg in outputs.items():
             if args.only and name not in args.only.split(","):
