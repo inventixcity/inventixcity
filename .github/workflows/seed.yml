@@ -67,7 +67,7 @@ jobs:
           SEED: ${{ steps.seed.outputs.seed }}
         run: |
           bash render/pipeline.sh engines/ML-Framework engines/inventixVM run
-          python3 render/render.py run --out dist --only hero
+          python3 render/render.py run --out dist --only field
 
       - name: Publish the picture to the seeds branch
         if: steps.seed.outputs.ok == 'true'
@@ -75,8 +75,8 @@ jobs:
           git clone -q --depth 1 --branch seeds "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" seeds-branch \
             || { mkdir seeds-branch && git -C seeds-branch init -q -b seeds; }
           mkdir -p seeds-branch/seeds
-          cp dist/hero-dark.svg "seeds-branch/seeds/${ISSUE}-dark.svg"
-          cp dist/hero-light.svg "seeds-branch/seeds/${ISSUE}-light.svg"
+          cp dist/field-dark.svg "seeds-branch/seeds/${ISSUE}-dark.svg"
+          cp dist/field-light.svg "seeds-branch/seeds/${ISSUE}-light.svg"
           (cd seeds-branch && python3 ../render/seed.py index ../run "$ISSUE")
           cd seeds-branch
           git config user.name "github-actions[bot]"

@@ -126,6 +126,25 @@ def seeds():
     visitors = [e for e in entries if e["user"].lower() != OWNER]  # my own test runs are not visitors
     return {"total": len(visitors), "recent": visitors[-4:][::-1]}
 
+
+def activity(repo, weeks=12):
+    """Commits per week on the default branch for the last `weeks` weeks, and the newest subject."""
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(weeks=weeks)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    commits = api(f"repos/{OWNER}/{repo}/commits?since={since}&per_page=100")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    counts = [0] * weeks
+    for c in commits:
+        when = datetime.datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00"))
+        age = (now - when).days // 7
+        if 0 <= age < weeks:
+            counts[weeks - 1 - age] += 1
+    if not commits:
+        commits = api(f"repos/{OWNER}/{repo}/commits?per_page=10")
+    # Merge commits say nothing about the work; show the newest real change.
+    subjects = [c["commit"]["message"].splitlines()[0] for c in commits if len(c.get("parents", [])) < 2]
+    last = subjects[0] if subjects else None
+    return {"weekly": counts, "last": last}
+
 def ci_status(repo):
     runs = api(f"repos/{OWNER}/{repo}/actions/runs?branch=main&status=completed&per_page=1")["workflow_runs"]
     return runs[0]["conclusion"] if runs else "none"
@@ -173,6 +192,8 @@ def main(out, day=None):
         data["repos"][repo] = {
             "stars": info.get("stargazers_count"),
             "ci": safe(lambda: ci_status(repo)),
+            "activity": safe(lambda: activity(repo)),
+            "language": info.get("language"),
         }
     current = week_for(day)
     if current:
