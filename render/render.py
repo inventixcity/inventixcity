@@ -20,6 +20,7 @@ import zlib
 
 import ascii as panels
 import brand
+import pro
 import tiles
 from ui import THEMES, document, esc, human, panel, size, text
 
@@ -252,8 +253,8 @@ def main():
             "card-invigil": brand.card_invigil(theme),
             "card-hidayah": brand.card_hidayah(theme),
             "card-vm": brand.card_vm(theme, source, frames[-1], frame_png),
-            "try": panels.try_panel(data, theme),
-            "monitor": panels.monitor_panel(data, theme),
+            "try": pro.try_it(data, brand.png_uri(frame_png(int8_raw, 2)), theme),
+            "activity": pro.activity(data, brand.png_uri(frame_png(int8_raw, 1)), theme),
         }
         for name, svg in outputs.items():
             if args.only and name not in args.only.split(","):

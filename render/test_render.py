@@ -319,6 +319,17 @@ class BrandTest(MockRunTest):
                     self.assertTrue(list(root.iter(SVG + "image")), "every panel shows a picture")
                     self.assertLess(len(svg.encode("utf-8")), MAX_SVG_BYTES)
 
+    def test_activity_and_try(self):
+        import pro
+        field = render.brand.png_uri(render.frame_png(self.int8_raw, 1))
+        for data in (PanelTest.DATA, {}):
+            for theme in render.THEMES:
+                for name, svg in (("activity", pro.activity(data, field, theme)), ("try", pro.try_it(data, field, theme))):
+                    with self.subTest(name=name, theme=theme, live=bool(data)):
+                        root = ET.fromstring(svg)
+                        self.assertTrue(list(root.iter(SVG + "image")))
+                        self.assertLess(len(svg.encode("utf-8")), MAX_SVG_BYTES)
+
     def test_frame_png_scales(self):
         import struct as st
         for scale in (2, 4, 6):
