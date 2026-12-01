@@ -53,9 +53,9 @@ def hero(run, frames, int8_raw, frame_png, theme):
     # Reveal the screen row by row the way field.asm writes VRAM, then toggle FP32/INT8 twice and
     # hold INT8, where the amber cells mark the flips.
     total = 9.0
-    rows = "".join(f"{i / 64 * 16:.3f}%{{transform:translateY({i * 4}px)}}" for i in range(65))
-    css = (f"@keyframes raster{{{rows}100%{{transform:translateY({fs}px)}}}}"
-           f".cover{{transform:translateY({fs}px);animation:raster {total}s steps(1,end) infinite}}"
+    rows = "".join(f"{i / 64 * 100:.3f}%{{transform:translateY({i * 4}px)}}" for i in range(65))
+    css = (f"@keyframes raster{{{rows}}}"
+           f".cover{{transform:translateY({fs}px);animation:raster 1.6s steps(1,end) 1 both}}"
            "@keyframes flip{0%,30%{opacity:0}30.1%,40%{opacity:1}40.1%,50%{opacity:0}50.1%,60%{opacity:1}"
            "60.1%,70%{opacity:0}70.1%,100%{opacity:1}}"
            f".q{{opacity:1;animation:flip {total}s linear infinite}}")
@@ -142,18 +142,24 @@ def asm_lines(source, start="cell:", count=8):
 
 def card_vm(theme, source, final_raw, frame_png):
     x, y, iw, ih = IMG
-    parts = [f'<rect x="{x}" y="{y}" width="{iw}" height="{ih}" fill="#05070a"/>']
+    fs = 128  # 2x the VM's 64 pixels, so it stays crisp
+    code_w = iw - fs - 20
+    parts = [f'<rect x="{x}" y="{y}" width="{iw}" height="{ih}" fill="#05070a"/>',
+             f'<defs><clipPath id="code"><rect x="{x}" y="{y}" width="{code_w}" height="{ih}"/></clipPath></defs>',
+             '<g clip-path="url(#code)">']
     for i, line in enumerate(asm_lines(source) or ["cell:", "MOV [cursor], AX"]):
         yy = y + 22 + i * 17
+        if len(line) > 16:
+            line = line[:15] + "…"
         if line.endswith(":"):
-            parts.append(f'<text class="m" x="{x + 12}" y="{yy}" font-size="11" fill="{ASM_COLOURS["label"]}">{esc(line)}</text>')
+            parts.append(f'<text class="m" x="{x + 12}" y="{yy}" font-size="10.5" fill="{ASM_COLOURS["label"]}">{esc(line)}</text>')
             continue
         op, _, args = line.partition(" ")
         args = re.sub(r"(0x[0-9a-fA-F]+|\b\d+\b)", lambda mm: f'</tspan><tspan fill="{ASM_COLOURS["num"]}">{mm.group(0)}</tspan><tspan fill="{ASM_COLOURS["plain"]}">', esc(args))
-        parts.append(f'<text class="m" x="{x + 22}" y="{yy}" font-size="11"><tspan fill="{ASM_COLOURS["op"]}">{esc(op)}</tspan>'
+        parts.append(f'<text class="m" x="{x + 20}" y="{yy}" font-size="10.5"><tspan fill="{ASM_COLOURS["op"]}">{esc(op)}</tspan>'
                      f'<tspan fill="{ASM_COLOURS["plain"]}"> {args}</tspan></text>')
-    fs = 128
-    parts.append(f'<image x="{x + iw - fs - 14}" y="{y + (ih - fs) // 2}" width="{fs}" height="{fs}" '
+    parts.append("</g>")
+    parts.append(f'<image x="{x + iw - fs - 12}" y="{y + (ih - fs) // 2}" width="{fs}" height="{fs}" '
                  f'xlink:href="{png_uri(frame_png(final_raw, 2))}"/>')
     return card(theme, "".join(parts), "inventixVM",
                 "16-bit VM in C with an assembler, MMU, JIT and a framebuffer. This loop draws the field above.",
