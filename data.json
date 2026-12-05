@@ -1,0 +1,298 @@
+{
+ "day": "2026-12-05",
+ "repos": {
+  "inventixVM": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     28
+    ],
+    "last": "List undefined bytes as DB 0xNN so they reassemble"
+   },
+   "language": "C"
+  },
+  "ML-Framework": {
+   "stars": 2,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     22
+    ],
+    "last": "Report the arena peak in the moons metrics"
+   },
+   "language": "C"
+  },
+  "inventixdb": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "bug fixes"
+   },
+   "language": "C"
+  },
+  "exam-system": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     44,
+     0
+    ],
+    "last": "Walkthrough video v2: production screen recordings, fast cuts, mobile section"
+   },
+   "language": "Rust"
+  },
+  "404-debug": {
+   "stars": 0,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "v 0.2.0 completed,"
+   },
+   "language": "Python"
+  },
+  "toralizer": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "completed"
+   },
+   "language": "C"
+  }
+ },
+ "week": {
+  "label": "Week 1",
+  "start": "2026-11-30",
+  "end": "2026-12-06",
+  "repos": [
+   {
+    "name": "ML-Framework",
+    "public": true,
+    "milestone": {
+     "closed": 5,
+     "total": 5,
+     "issues": [
+      {
+       "number": 1,
+       "title": "Add a build system, a test suite and CI",
+       "state": "closed"
+      },
+      {
+       "number": 2,
+       "title": "Export a seeded two-moons run with FP32 and INT8 predictions",
+       "state": "closed"
+      },
+      {
+       "number": 9,
+       "title": "Report per-layer INT8 error in the moons metrics",
+       "state": "closed"
+      },
+      {
+       "number": 10,
+       "title": "Sweep seeds and summarize how often INT8 moves the boundary",
+       "state": "closed"
+      },
+      {
+       "number": 11,
+       "title": "Track the arena high-water mark",
+       "state": "closed"
+      }
+     ]
+    }
+   },
+   {
+    "name": "inventixVM",
+    "public": true,
+    "milestone": {
+     "closed": 6,
+     "total": 6,
+     "issues": [
+      {
+       "number": 1,
+       "title": "Build and run on Linux and macOS",
+       "state": "closed"
+      },
+      {
+       "number": 2,
+       "title": "Capture frames headlessly and bound guest runs",
+       "state": "closed"
+      },
+      {
+       "number": 3,
+       "title": "Guest program that draws a classifier field",
+       "state": "closed"
+      },
+      {
+       "number": 10,
+       "title": "Add [BX+disp] byte loads and stores",
+       "state": "closed"
+      },
+      {
+       "number": 11,
+       "title": "Count retired instructions per opcode with --profile",
+       "state": "closed"
+      },
+      {
+       "number": 12,
+       "title": "Round-trip every opcode through the assembler and disassembler",
+       "state": "closed"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "db_split": "open",
+ "exam_health": {
+  "status": 200,
+  "ms": 285
+ },
+ "stats": {
+  "contributions": 514,
+  "weekly": [
+   15,
+   9,
+   57,
+   21,
+   12,
+   1,
+   8,
+   4,
+   9,
+   9,
+   22,
+   5,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   45,
+   183
+  ],
+  "weeks_end": "2026-12-05",
+  "longest_streak": 5,
+  "current_streak": 1,
+  "prs_merged": 18,
+  "stars": 6,
+  "public_repos": 24,
+  "followers": 25,
+  "languages": [
+   {
+    "name": "Rust",
+    "share": 0.3122027665829071,
+    "color": "#dea584"
+   },
+   {
+    "name": "TypeScript",
+    "share": 0.29307310919229307,
+    "color": "#3178c6"
+   },
+   {
+    "name": "C",
+    "share": 0.17373260955283276,
+    "color": "#555555"
+   },
+   {
+    "name": "Python",
+    "share": 0.09266969663025786,
+    "color": "#3572A5"
+   },
+   {
+    "name": "C++",
+    "share": 0.046981251140340914,
+    "color": "#f34b7d"
+   },
+   {
+    "name": "JavaScript",
+    "share": 0.025783687292504295,
+    "color": "#f1e05a"
+   }
+  ]
+ },
+ "seeds": {
+  "total": 0,
+  "recent": []
+ }
+}
