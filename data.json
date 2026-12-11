@@ -1,0 +1,288 @@
+{
+ "day": "2026-12-11",
+ "repos": {
+  "inventixVM": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     27,
+     16
+    ],
+    "last": "Build the sandbox before make test runs its tests"
+   },
+   "language": "C"
+  },
+  "ML-Framework": {
+   "stars": 2,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     21,
+     1
+    ],
+    "last": "Report the arena peak in the moons metrics"
+   },
+   "language": "C"
+  },
+  "inventixdb": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "bug fixes"
+   },
+   "language": "C"
+  },
+  "exam-system": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     44,
+     0,
+     0
+    ],
+    "last": "Walkthrough video v2: production screen recordings, fast cuts, mobile section"
+   },
+   "language": "Rust"
+  },
+  "404-debug": {
+   "stars": 0,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "v 0.2.0 completed,"
+   },
+   "language": "Python"
+  },
+  "toralizer": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "completed"
+   },
+   "language": "C"
+  }
+ },
+ "week": {
+  "label": "Week 2",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "repos": [
+   {
+    "name": "inventixVM",
+    "public": true,
+    "milestone": {
+     "closed": 3,
+     "total": 4,
+     "issues": [
+      {
+       "number": 5,
+       "title": "Compile the interpreter to WebAssembly",
+       "state": "closed"
+      },
+      {
+       "number": 6,
+       "title": "Browser playground on GitHub Pages",
+       "state": "closed"
+      },
+      {
+       "number": 7,
+       "title": "WASI runner for untrusted programs",
+       "state": "closed"
+      },
+      {
+       "number": 8,
+       "title": "Fuzz the assembler and interpreter",
+       "state": "open"
+      }
+     ]
+    }
+   },
+   {
+    "name": "inventixdb",
+    "public": true,
+    "milestone": {
+     "closed": 0,
+     "total": 5,
+     "issues": [
+      {
+       "number": 1,
+       "title": "Split full leaves instead of dropping the eighth row",
+       "state": "open"
+      },
+      {
+       "number": 2,
+       "title": "Split internal nodes and search through any depth",
+       "state": "open"
+      },
+      {
+       "number": 3,
+       "title": "Serve table reads from the B+ tree and survive a reopen",
+       "state": "open"
+      },
+      {
+       "number": 4,
+       "title": "Run SQL scripts non-interactively with machine-readable output",
+       "state": "open"
+      },
+      {
+       "number": 5,
+       "title": "Build and test on Linux",
+       "state": "open"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "db_split": "open",
+ "exam_health": {
+  "status": 200,
+  "ms": 767
+ },
+ "stats": {
+  "contributions": 564,
+  "weekly": [
+   9,
+   57,
+   21,
+   12,
+   1,
+   8,
+   4,
+   9,
+   9,
+   22,
+   5,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   45,
+   188,
+   45
+  ],
+  "weeks_end": "2026-12-11",
+  "longest_streak": 6,
+  "current_streak": 6,
+  "prs_merged": 21,
+  "stars": 6,
+  "public_repos": 24,
+  "followers": 25,
+  "languages": [
+   {
+    "name": "Rust",
+    "share": 0.310080973182614,
+    "color": "#dea584"
+   },
+   {
+    "name": "TypeScript",
+    "share": 0.29108132482826043,
+    "color": "#3178c6"
+   },
+   {
+    "name": "C",
+    "share": 0.1743228717219301,
+    "color": "#555555"
+   },
+   {
+    "name": "Python",
+    "share": 0.09317952102023001,
+    "color": "#3572A5"
+   },
+   {
+    "name": "C++",
+    "share": 0.04666195701717172,
+    "color": "#f34b7d"
+   },
+   {
+    "name": "JavaScript",
+    "share": 0.029060869414271974,
+    "color": "#f1e05a"
+   }
+  ]
+ },
+ "seeds": {
+  "total": 0,
+  "recent": []
+ }
+}
