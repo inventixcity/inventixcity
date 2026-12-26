@@ -1,0 +1,283 @@
+{
+ "day": "2026-12-26",
+ "repos": {
+  "inventixVM": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     28,
+     15,
+     4,
+     0
+    ],
+    "last": "Fuzz both harnesses for two minutes each on pull requests"
+   },
+   "language": "C"
+  },
+  "ML-Framework": {
+   "stars": 2,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     22,
+     0,
+     0,
+     0
+    ],
+    "last": "Report the arena peak in the moons metrics"
+   },
+   "language": "C"
+  },
+  "inventixdb": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "bug fixes"
+   },
+   "language": "C"
+  },
+  "exam-system": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     44,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "Walkthrough video v2: production screen recordings, fast cuts, mobile section"
+   },
+   "language": "Rust"
+  },
+  "404-debug": {
+   "stars": 0,
+   "ci": "success",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     13,
+     9
+    ],
+    "last": "Run cache test processes with UTF-8 output on Windows"
+   },
+   "language": "Python"
+  },
+  "toralizer": {
+   "stars": 1,
+   "ci": "none",
+   "activity": {
+    "weekly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "last": "completed"
+   },
+   "language": "C"
+  }
+ },
+ "week": {
+  "label": "Week 4",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "repos": [
+   {
+    "name": "404-debug",
+    "public": true,
+    "milestone": {
+     "closed": 2,
+     "total": 4,
+     "issues": [
+      {
+       "number": 5,
+       "title": "Emit one JSON result per command with f404 run --json",
+       "state": "closed"
+      },
+      {
+       "number": 6,
+       "title": "Reuse explanations for matching project failures",
+       "state": "closed"
+      },
+      {
+       "number": 7,
+       "title": "Bound captured stderr while continuing to drain the pipe",
+       "state": "open"
+      },
+      {
+       "number": 8,
+       "title": "Persist the error graph with one atomic replacement",
+       "state": "open"
+      }
+     ]
+    }
+   },
+   {
+    "name": "exam-system",
+    "public": true,
+    "milestone": {
+     "closed": 0,
+     "total": 4,
+     "issues": [
+      {
+       "number": 11,
+       "title": "Audit keyboard and screen-reader access on three core flows",
+       "state": "open"
+      },
+      {
+       "number": 12,
+       "title": "Retry a failed initial load while the drawer stays open",
+       "state": "open"
+      },
+      {
+       "number": 13,
+       "title": "Serialize preference writes so the latest edit wins",
+       "state": "open"
+      },
+      {
+       "number": 14,
+       "title": "Prevent older monitor responses from replacing live data",
+       "state": "open"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "db_split": "open",
+ "exam_health": {
+  "status": 200,
+  "ms": 211
+ },
+ "stats": {
+  "contributions": 621,
+  "weekly": [
+   21,
+   12,
+   1,
+   8,
+   4,
+   9,
+   9,
+   22,
+   5,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   45,
+   188,
+   50,
+   39,
+   13
+  ],
+  "weeks_end": "2026-12-26",
+  "longest_streak": 8,
+  "current_streak": 0,
+  "prs_merged": 28,
+  "stars": 6,
+  "public_repos": 25,
+  "followers": 25,
+  "languages": [
+   {
+    "name": "TypeScript",
+    "share": 0.3213625410891678,
+    "color": "#3178c6"
+   },
+   {
+    "name": "Rust",
+    "share": 0.292915501378842,
+    "color": "#dea584"
+   },
+   {
+    "name": "C",
+    "share": 0.16579334004234353,
+    "color": "#555555"
+   },
+   {
+    "name": "Python",
+    "share": 0.09324869926487021,
+    "color": "#3572A5"
+   },
+   {
+    "name": "C++",
+    "share": 0.044078843002577306,
+    "color": "#f34b7d"
+   },
+   {
+    "name": "JavaScript",
+    "share": 0.029879236574101624,
+    "color": "#f1e05a"
+   }
+  ]
+ },
+ "seeds": {
+  "total": 0,
+  "recent": []
+ }
+}
