@@ -1,0 +1,102 @@
+{
+ "date": "2027-01-02",
+ "date_label": "2 Jan 2027",
+ "seed": 20270102,
+ "checkpoints": [
+  {
+   "frame": "vm_00.bin",
+   "epoch": 0,
+   "loss": 0.244854
+  },
+  {
+   "frame": "vm_01.bin",
+   "epoch": 214,
+   "loss": 0.013725
+  },
+  {
+   "frame": "vm_02.bin",
+   "epoch": 428,
+   "loss": 0.001931
+  },
+  {
+   "frame": "vm_03.bin",
+   "epoch": 642,
+   "loss": 0.000809
+  },
+  {
+   "frame": "vm_04.bin",
+   "epoch": 857,
+   "loss": 0.000473
+  },
+  {
+   "frame": "vm_05.bin",
+   "epoch": 1071,
+   "loss": 0.000325
+  },
+  {
+   "frame": "vm_06.bin",
+   "epoch": 1285,
+   "loss": 0.000243
+  },
+  {
+   "frame": "vm_07.bin",
+   "epoch": 1500,
+   "loss": 0.000192
+  }
+ ],
+ "int8_frame": "vm_int8.bin",
+ "metrics": {
+  "seed": 20270102,
+  "epochs": 1500,
+  "checkpoints": 8,
+  "params": 337,
+  "train_ms": 70.533,
+  "fp32_test_acc": 1.0,
+  "int8_test_acc": 1.0,
+  "grid_flips": 34,
+  "point_flips": 0,
+  "weights_bytes_fp32": 1348,
+  "weights_bytes_int8": 601,
+  "compiler": "gcc 13.3.0",
+  "backend": "avx2",
+  "loss": [
+   0.244854,
+   0.013725,
+   0.001931,
+   0.000809,
+   0.000473,
+   0.000325,
+   0.000243,
+   0.000192
+  ],
+  "layers": [
+   {
+    "max_abs_error": 0.690223,
+    "rms_error": 0.028837
+   },
+   {
+    "max_abs_error": 1.172822,
+    "rms_error": 0.042687
+   },
+   {
+    "max_abs_error": 5.305199,
+    "rms_error": 0.611777
+   }
+  ],
+  "arena_peak_bytes": 76608
+ },
+ "vm": {
+  "instructions": 1268921,
+  "frames": 9,
+  "wall_ms": 80.576
+ },
+ "palette": {
+  "class0": "#6db6ff",
+  "class1": "#dbdbff",
+  "flip": "#ffb600"
+ },
+ "commits": {
+  "ML-Framework": "8d88618",
+  "inventixVM": "162fa07"
+ }
+}
